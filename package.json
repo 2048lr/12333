@@ -1,0 +1,50 @@
+{
+  "name": "qsl-intelligent-system",
+  "version": "1.0.0",
+  "description": "QSL卡片智能收发系统 - 智能管理QSL卡片的收发和版本控制",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "webpack --mode production",
+    "test": "jest",
+    "lint": "eslint .",
+    "pm2": "pm2 start ecosystem.config.js",
+    "heroku-postbuild": "npm install --production"
+  },
+  "keywords": [
+    "QSL",
+    "amateur radio",
+    "card management",
+    "intelligent system",
+    "Paas平台"
+  ],
+  "author": "BG7OFU",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "compression": "^1.7.4",
+    "express-rate-limit": "^6.7.0",
+    "winston": "^3.8.2",
+    "winston-daily-rotate-file": "^4.7.1",
+    "prom-client": "^14.2.0",
+    "express-prometheus-middleware": "^1.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4",
+    "html-webpack-plugin": "^5.5.3",
+    "css-loader": "^6.8.1",
+    "style-loader": "^3.3.3",
+    "eslint": "^8.43.0",
+    "jest": "^29.5.0",
+    "pm2": "^5.3.0"
+  }
+}

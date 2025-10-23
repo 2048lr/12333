@@ -1,0 +1,37 @@
+{
+  "name": "qsl-intelligent-system",
+  "description": "智能QSL卡片收发管理系统 - 支持多版本卡片、性能监控、PaaS部署",
+  "repository": "https://github.com/your-username/qsl-intelligent-system",
+  "logo": "https://qsl.dcfgju.com/images/qsl-logo.png",
+  "keywords": ["QSL", "amateur radio", "card management", "ham radio", "通信卡片"],
+  "env": {
+    "NODE_ENV": {
+      "description": "运行环境",
+      "value": "production"
+    },
+    "PORT": {
+      "description": "应用端口",
+      "value": "3000"
+    },
+    "METRICS_ENABLED": {
+      "description": "启用性能监控",
+      "value": "true"
+    },
+    "HEALTH_CHECK_ENABLED": {
+      "description": "启用健康检查",
+      "value": "true"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "free"
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}

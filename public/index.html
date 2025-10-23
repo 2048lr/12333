@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QSL卡片智能收发系统 - BG7OFU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="https://qsl.dcfgju.com/avatars/touxiang.png">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://qsl.dcfgju.com/avatars/touxiang.png" alt="BG7OFU头像" class="avatar">
+                    <h1>QSL卡片智能收发系统</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-tab="send">发送QSL</button>
+                    <button class="nav-btn" data-tab="receive">接收QSL</button>
+                    <button class="nav-btn" data-tab="monitor">性能监控</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <div class="container">
+            <!-- 发送QSL卡片 -->
+            <section id="send-tab" class="tab-content active">
+                <div class="card">
+                    <h2>发送QSL卡片</h2>
+                    
+                    <!-- 收件人信息 -->
+                    <div class="form-section">
+                        <h3>收件人信息</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="callsign">呼号</label>
+                                <input type="text" id="callsign" placeholder="例如：BG7ABC" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">姓名</label>
+                                <input type="text" id="name" placeholder="收件人姓名">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">邮箱</label>
+                                <input type="email" id="email" placeholder="example@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">地址</label>
+                                <input type="text" id="address" placeholder="详细地址">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QSL版本选择 -->
+                    <div class="form-section">
+                        <h3>选择QSL卡片版本（可多选）</h3>
+                        <div id="qsl-versions" class="version-grid">
+                            <!-- 版本选项将通过JavaScript动态加载 -->
+                        </div>
+                    </div>
+
+                    <!-- 消息内容 -->
+                    <div class="form-section">
+                        <h3>消息内容</h3>
+                        <div class="form-group">
+                            <label for="message">留言</label>
+                            <textarea id="message" rows="4" placeholder="在这里输入您的留言..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 发送按钮 -->
+                    <div class="form-actions">
+                        <button type="button" id="send-btn" class="btn btn-primary">
+                            <span class="btn-text">发送QSL卡片</span>
+                            <span class="btn-loading" style="display: none;">发送中...</span>
+                        </button>
+                        <button type="button" id="preview-btn" class="btn btn-secondary">预览</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 接收QSL卡片 -->
+            <section id="receive-tab" class="tab-content">
+                <div class="card">
+                    <h2>接收QSL卡片</h2>
+                    
+                    <div class="form-section">
+                        <h3>登记接收的QSL卡片</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="sender-callsign">发送方呼号</label>
+                                <input type="text" id="sender-callsign" placeholder="例如：BG7XYZ" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="received-version">QSL版本</label>
+                                <select id="received-version">
+                                    <option value="">请选择版本</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="received-message">备注</label>
+                                <textarea id="received-message" rows="3" placeholder="接收备注..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="receive-btn" class="btn btn-primary">登记接收</button>
+                    </div>
+
+                    <!-- 接收历史 -->
+                    <div class="history-section">
+                        <h3>接收历史</h3>
+                        <div id="receive-history" class="history-list">
+                            <!-- 历史记录将通过JavaScript动态加载 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 性能监控 -->
+            <section id="monitor-tab" class="tab-content">
+                <div class="card">
+                    <h2>系统性能监控</h2>
+                    
+                    <div class="monitor-grid">
+                        <div class="monitor-card">
+                            <h3>系统状态</h3>
+                            <div id="system-status" class="status-indicator">
+                                <span class="status-dot"></span>
+                                <span class="status-text">检查中...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="monitor-card">
+                            <h3>QSL发送统计</h3>
+                            <div class="stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">今日发送</span>
+                                    <span id="today-sent" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">总计发送</span>
+                                    <span id="total-sent" class="stat-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="monitor-card">
+                            <h3>QSL接收统计</h3>
+                            <div class="stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">今日接收</span>
+                                    <span id="today-received" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">总计接收</span>
+                                    <span id="total-received" class="stat-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-actions">
+                        <button id="refresh-metrics" class="btn btn-secondary">刷新指标</button>
+                        <a href="/metrics" target="_blank" class="btn btn-outline">查看详细指标</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 联系方式区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="contact-section">
+                <h3>联系方式</h3>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <img src="https://qsl.dcfgju.com/qrcodes/wechat.jpg" alt="微信二维码" class="qr-code">
+                        <p>微信扫码联系</p>
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://qsl.dcfgju.com/qrcodes/qq.jpg" alt="QQ二维码" class="qr-code">
+                        <p>QQ扫码联系</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="email-contact">
+                            <svg class="email-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            <p>邮箱：bg7ofu@163.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2024 QSL卡片智能收发系统 | 开发者：BG7OFU</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 核心库 -->
+  <script src="js/qsl-core.js"></script>
+  <!-- 主应用 -->
+  <script src="js/app.js"></script>
+</body>
+</html>
